@@ -14,7 +14,7 @@ const PRIORIDADE_ID = 1;
 // Um token válido, com o mesmo segredo que o autenticar confere
 const token = jwt.sign({ id: 1, nome: "Teste" }, process.env.JWT_SECRET);
 
-// O logger, o temporizador e o tratarErros escrevem no terminal
+// Logs temporariamente liberados para investigar os erros
 jest.spyOn(console, "log").mockImplementation(() => {});
 jest.spyOn(console, "error").mockImplementation(() => {});
 
@@ -36,6 +36,7 @@ describe("rotas da API", () => {
       "Rota GET /nao-existe não encontrada",
     );
   });
+
   test("GET /tarefas sem token responde 401", async () => {
     const resposta = await request(app).get("/tarefas");
     expect(resposta.status).toBe(401);
